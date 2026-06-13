@@ -1,172 +1,369 @@
-# \U0001F381 Hyper-Personalised Gift Recommendation Agent
+# 🎁 Hyper-Personalised Gift Recommendation Agent
 
-A multi-step AI workflow that takes enriched professional contact data and
-recommends the top 3 personalised gifts for each contact, with real
-purchasable product links, reasoning, and a human-in-the-loop review step.
+An end-to-end multi-agent AI workflow that analyzes professional contact profiles and recommends highly relevant, real-world gifts with purchasable product links, personalized messaging, safety guardrails, and human review.
 
-The agent is **not a chatbot**. You upload a contacts JSON, the LangGraph
-workflow runs, and you review the structured bundles in the Streamlit UI or
-via the FastAPI endpoint.
+Built using **LangGraph**, **Groq LLMs**, **Tavily Search**, **FastAPI**, and **Streamlit**.
 
 ---
 
-## What is in the box
+## Problem Statement
 
-- **LangGraph workflow** with 11 nodes:
-  `profile_analyzer \u2192 signal_extractor \u2192 guardrail_filter \u2192
-  qurey_generator \u2192 product_search \u2192 product_validator \u2192
-  ranking_engine \u2192 message_generator \u2192 critic_agent \u2192
-  human_review \u2192 assemble_output`
-- **FastAPI server** exposing `POST /recommend` and `POST /review`
-- **Streamlit UI** for upload, run, and review
-- **CLI runner** (`run_workflow.py`)
-- **Tavily** as the primary web search API, with a **DuckDuckGo fallback**
-- **Groq (LLaMA 3.3 70B)** as the default LLM
-- **Rule-based guardrails** on top of the LLM-based filter
-- **Deterministic budget / FX / appropriateness checks** for product validation
-- **Smoke + integration tests**
+Professionals often maintain hundreds of business relationships but struggle to identify thoughtful, relevant gifts that strengthen those relationships.
 
-## Tech stack
+Most gift recommendation systems rely on generic preferences or demographic assumptions.
 
-- Python 3.10+
-- LangGraph + LangChain
-- Groq (`llama-3.3-70b-versatile`) - swappable for OpenAI / Anthropic / Gemini
-- Tavily + DuckDuckGo
-- FastAPI + Streamlit
-- Pydantic v2
+This project takes a different approach.
 
-## Repository layout
+Given enriched professional profile data (LinkedIn summaries, posts, comments, interests, engagement patterns, relationship context, budget constraints, and gifting objectives), the system:
 
+* Understands the contact's interests
+* Removes sensitive or inappropriate personalization signals
+* Searches the web for real products
+* Validates product suitability
+* Ranks recommendations
+* Generates personalized gifting messages
+* Requires human approval before final delivery
+
+The result is a transparent, explainable, and safe AI-assisted gifting workflow.
+
+---
+
+# Key Features
+
+### Multi-Agent Workflow
+
+The system decomposes the recommendation process into specialized agents:
+
+* Profile Analysis Agent
+* Signal Extraction Agent
+* Guardrail Agent
+* Query Generation Agent
+* Product Search Agent
+* Product Validation Agent
+* Ranking Agent
+* Message Generation Agent
+* Critic Agent
+* Human Review Agent
+
+This architecture improves reliability, explainability, and observability compared to a single-prompt solution.
+
+---
+
+### Real Product Recommendations
+
+Unlike many LLM demos, recommendations are not hallucinated.
+
+The system:
+
+* Searches live product data
+* Retrieves real purchasable products
+* Returns actual URLs
+* Validates relevance before ranking
+
+---
+
+### Responsible AI Guardrails
+
+The workflow explicitly prevents personalization based on:
+
+* Religion
+* Politics
+* Ethnicity
+* Health conditions
+* Sexual orientation
+* Family status
+* Other sensitive personal attributes
+
+The system combines:
+
+* LLM-based safety review
+* Rule-based safeguards
+* Human approval
+
+to ensure responsible recommendations.
+
+---
+
+### Human-in-the-Loop Review
+
+AI recommendations are never considered final.
+
+Reviewers can:
+
+* Approve
+* Reject
+* Edit
+* Regenerate
+
+recommendations before use.
+
+---
+
+# System Architecture
+
+```text
+Input Contact JSON
+        │
+        ▼
+Profile Analyzer
+        │
+        ▼
+Signal Extractor
+        │
+        ▼
+Guardrail Filter
+        │
+        ▼
+Query Generator
+        │
+        ▼
+Product Search
+        │
+        ▼
+Product Validator
+        │
+        ▼
+Ranking Engine
+        │
+        ▼
+Message Generator
+        │
+        ▼
+Critic Agent
+        │
+        ▼
+Human Review
+        │
+        ▼
+Final Recommendation Bundle
 ```
+
+---
+
+# Technology Stack
+
+| Layer                  | Technology           |
+| ---------------------- | -------------------- |
+| Workflow Orchestration | LangGraph            |
+| LLM                    | Groq (Llama 3.3 70B) |
+| Search                 | Tavily + DuckDuckGo  |
+| Backend API            | FastAPI              |
+| Frontend               | Streamlit            |
+| Validation             | Pydantic v2          |
+| Testing                | Pytest               |
+| Language               | Python 3.10+         |
+
+---
+
+# Repository Structure
+
+```text
 gift-recommendation-agent/
-\u251c\u2500\u2500 app/
-\u2502   \u251c\u2500\u2500 config.py
-\u2502   \u251c\u2500\u2500 state.py            # LangGraph state
-\u2502   \u251c\u2500\u2500 graph.py            # workflow assembly
-\u2502   \u251c\u2500\u2500 main.py             # FastAPI entrypoint
-\u2502   \u251c\u2500\u2500 models/             # Pydantic models
-\u2502   \u251c\u2500\u2500 nodes/              # LangGraph nodes
-\u2502   \u251c\u2500\u2500 services/           # LLM, search, scoring, validation
-\u2502   \u251c\u2500\u2500 prompts/            # Prompt templates (.txt)
-\u2502   \u251c\u2500\u2500 utils/              # constants, helpers, logger
-\u2502   \u2514\u2500\u2500 data/               # sample input / output
-\u251c\u2500\u2500 streamlit_app/         # Streamlit UI (sections + components)
-\u251c\u2500\u2500 tests/                 # pytest
-\u251c\u2500\u2500 docs/                  # architecture + evaluation
-\u251c\u2500\u2500 run_workflow.py        # CLI entrypoint
-\u251c\u2500\u2500 requirements.txt
-\u2514\u2500\u2500 .env.example
+│
+├── app/
+│   ├── config.py
+│   ├── state.py
+│   ├── graph.py
+│   ├── main.py
+│   │
+│   ├── models/
+│   ├── nodes/
+│   ├── prompts/
+│   ├── services/
+│   ├── utils/
+│   └── data/
+│
+├── streamlit_app/
+├── tests/
+├── docs/
+├── screenshots/
+│
+├── run_workflow.py
+├── requirements.txt
+├── README.md
+└── .env.example
 ```
 
-## Setup
+---
+
+# Installation
+
+## Clone Repository
 
 ```bash
-# 1. Create a virtual environment
-python -m venv .venv
-. .venv/Scripts/activate          # Windows
-# source .venv/bin/activate       # macOS / Linux
-
-# 2. Install dependencies
-pip install -r requirements.txt
-
-# 3. Configure secrets
-cp .env.example .env
-# Edit .env and add your GROQ_API_KEY and TAVILY_API_KEY
+git clone <repository-url>
+cd gift-recommendation-agent
 ```
 
-Get free API keys at:
-- **Groq**: <https://console.groq.com>
-- **Tavily**: <https://tavily.com> (free tier)
+## Create Environment
 
-## Usage
+```bash
+python -m venv .venv
+```
 
-### Option A \u2014 Streamlit UI (recommended)
+Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+macOS / Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+## Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+# Configuration
+
+Create a `.env` file:
+
+```env
+GROQ_API_KEY=your_groq_key
+TAVILY_API_KEY=your_tavily_key
+```
+
+API Providers:
+
+* Groq: https://console.groq.com
+* Tavily: https://tavily.com
+
+---
+
+# Running the Application
+
+## Streamlit UI
 
 ```bash
 streamlit run streamlit_app/app.py
 ```
 
-1. Upload `app/data/test_contacts.json` (or your own file).
-2. Click **Run recommendation workflow**.
-3. Review the signals, guardrails, search trace, and top 3 gifts.
-4. Approve / reject / regenerate per contact.
+Upload a contact dataset and run the workflow.
 
-### Option B \u2014 CLI
+The UI exposes:
 
-```bash
-python run_workflow.py --input app/data/test_contacts.json --output out.json
-```
+* Extracted signals
+* Removed signals
+* Search trace
+* Product evidence
+* Ranked gifts
+* Review actions
 
-### Option C \u2014 FastAPI
+---
+
+## FastAPI
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
+Endpoints:
+
+### POST /recommend
+
+Generate recommendation bundles.
+
+### POST /review
+
+Approve or reject recommendations.
+
+---
+
+## CLI
+
 ```bash
-curl -X POST http://localhost:8000/recommend \
-  -H "Content-Type: application/json" \
-  -d @app/data/test_contacts.json
+python run_workflow.py \
+  --input app/data/test_contacts.json \
+  --output output.json
 ```
 
-## Tests
+---
 
-```bash
-# Smoke tests (no network, no LLM)
-pytest tests/test_workflow_smoke.py -v
+# Example Workflow
 
-# Full integration test (requires API keys in .env)
-RUN_LIVE_TESTS=1 pytest tests/test_workflow_integration.py -v
+### Input
+
+```json
+{
+  "name": "Aarav Mehta",
+  "role": "VP Sales",
+  "interests": [
+    "Cricket",
+    "Revenue Leadership",
+    "SaaS"
+  ]
+}
 ```
 
-## Sample input / output
+### Output
 
-- Input: `app/data/sample_input.json`
-- Output: `app/data/sample_output.json` (illustrative; real bundles are
-  produced by running the workflow)
-
-## Architecture overview
-
-See `docs/architecture.md` for the full diagram, design decisions, and
-tradeoffs. The short version:
-
-```
-Input contact JSON
-   \u2193
-profile_analyzer      \u2192 3-4 sentence summary
-   \u2193
-signal_extractor      \u2192 strong + weak gifting signals
-   \u2193
-guardrail_filter      \u2192 drop religion, politics, health, ...
-   \u2193
-qurey_generator       \u2192 3-5 shopping queries
-   \u2193
-product_search        \u2192 Tavily (+ DuckDuckGo fallback)
-   \u2193
-product_validator     \u2192 rules + budget + country + FX
-   \u2193
-ranking_engine        \u2192 LLM picks top 3 with reasoning
-   \u2193
-message_generator     \u2192 personalised note per gift
-   \u2193
-critic_agent          \u2192 quality check + regen signals
-   \u2193 (loops back to signal_extractor / qurey_generator if needed)
-human_review          \u2192 approve / reject / edit / regenerate
-   \u2193
-assemble_output       \u2192 structured bundle
+```json
+{
+  "recommended_gifts": [
+    {
+      "product_name": "...",
+      "product_url": "...",
+      "reason": "...",
+      "confidence": 0.92
+    }
+  ]
+}
 ```
 
-## Evaluation strategy
+---
 
-See `docs/evaluation_strategy.md`. The short version: we measure relevance,
-link validity, budget / country fit, professionalism, sensitive-personalisation
-avoidance, message quality, and failure handling \u2014 with a small eval
-script and a human-review loop.
+# Evaluation Criteria
 
-## Tradeoffs and future work
+The system evaluates recommendations across:
 
-See `docs/architecture.md` \u00a7 \u201cTradeoffs\u201d.
+* Relevance
+* Personalization quality
+* Link validity
+* Budget fit
+* Country suitability
+* Professional appropriateness
+* Diversity of recommendations
+* Safety compliance
 
-## License
+The Critic Agent performs an additional quality review before human approval.
 
-MIT
+---
+
+# Future Improvements
+
+* Amazon Product Advertising API integration
+* Multi-language support
+* Historical gifting memory
+* CRM integrations
+* Retrieval-Augmented Generation (RAG)
+* Automated A/B evaluation framework
+* Recommendation feedback learning
+
+---
+
+#Screenshot
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/64011f64-abf4-4303-9787-97d73ac91012" />
+
+# License
+
+MIT License
+
+---
+
+# Author
+
+Built as a multi-agent AI workflow demonstrating:
+
+* Agent orchestration
+* Responsible AI practices
+* Search-augmented reasoning
+* Human-in-the-loop decision systems
+* Production-oriented AI architecture
