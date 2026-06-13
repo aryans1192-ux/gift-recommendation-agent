@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Aarav Mehta",
+    "role": "VP Sales",
+    "company": "Acme Corp",
+    "location": "Bengaluru, India",
+    "linkedin_profile": {
+      "headline": "VP Sales at Acme Corp | Enterprise SaaS | GTM Leadership",
+      "about": "I enjoy building high-performing revenue teams and scaling SaaS businesses across India and Southeast Asia.",
+      "experience": [
+        {"title": "VP Sales", "company": "Acme Corp", "description": "Leading enterprise sales, strategic accounts, and GTM expansion."},
+        {"title": "Regional Sales Director", "company": "Salesforce", "description": "Managed enterprise accounts across BFSI and retail."}
+      ],
+      "recent_posts": [
+        "Great sales teams are built on trust, coaching, and consistency.",
+        "India\u2019s SaaS ecosystem is entering an exciting new phase.",
+        "Still recovering from yesterday\u2019s India vs Australia match. What a game!"
+      ],
+      "recent_comments": [
+        "Completely agree \u2014 pipeline discipline matters more than heroic end-of-quarter selling.",
+        "Loved this take on customer-led growth.",
+        "Cricket teaches leadership better than most management books."
+      ],
+      "engaged_topics": ["Cricket", "Revenue leadership", "SaaS GTM", "Customer-led growth", "Team building"]
+    },
+    "relationship_context": {
+      "relationship_type": "Prospective customer",
+      "last_interaction": "Positive discovery call last week",
+      "business_goal": "Nurture relationship before follow-up meeting"
+    },
+    "gift_context": {
+      "occasion": "Post-meeting thank you",
+      "budget_min": 3000,
+      "budget_max": 5000,
+      "currency": "INR",
+      "country": "India"
+    }
+  },
+  {
+    "name": "Priya Sharma",
+    "role": "Senior Product Designer",
+    "company": "Northwind Studio",
+    "location": "Mumbai, India",
+    "linkedin_profile": {
+      "headline": "Designing calm, useful software for fintech and healthtech",
+      "about": "Product designer with 8+ years in fintech. I sketch, I run usability studies, and I collect fountain pens.",
+      "experience": [
+        {"title": "Senior Product Designer", "company": "Northwind Studio", "description": "Lead designer for the consumer banking app."},
+        {"title": "Product Designer", "company": "Razorpay", "description": "Owned onboarding and KYC flows."}
+      ],
+      "recent_posts": [
+        "Sketches from a usability study this morning. The empty state was the moment users actually dropped off.",
+        "Finally finished restoring a vintage Pelikan pen I found at a flea market."
+      ],
+      "recent_comments": [
+        "Wholly agree \u2014 onboarding is the product for the first 30 days.",
+        "Pelikan pens are criminally underrated."
+      ],
+      "engaged_topics": ["Design systems", "Onboarding", "Fountain pens", "Stationery", "Calm UI"]
+    },
+    "relationship_context": {
+      "relationship_type": "Existing partner",
+      "last_interaction": "Joint design review last month",
+      "business_goal": "Strengthen partnership for the upcoming Q3 release"
+    },
+    "gift_context": {
+      "occasion": "Partnership anniversary",
+      "budget_min": 4000,
+      "budget_max": 7000,
+      "currency": "INR",
+      "country": "India"
+    }
+  }
+]

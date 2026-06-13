@@ -1,0 +1,84 @@
+{
+  "_comment": "This is an illustrative example of the expected output schema. The product URLs are placeholders. Run the workflow (python run_workflow.py -i app/data/sample_input.json) to generate a real bundle.",
+  "contact_name": "Aarav Mehta",
+  "profile_signals": {
+    "strong_signals": [
+      "Interested in cricket (mentioned in posts, comments and engaged topics)",
+      "Senior sales / revenue leadership role in enterprise SaaS",
+      "Engages with SaaS GTM and customer-led growth content"
+    ],
+    "weak_signals": [
+      "May appreciate leadership or business books",
+      "May enjoy India-themed memorabilia"
+    ],
+    "signals_to_avoid": [
+      "Sensitive signals removed by guardrail: <none>",
+      "Do not infer religion, politics, health, family status, or other sensitive personal attributes"
+    ]
+  },
+  "search_trace": {
+    "queries_used": [
+      "premium cricket memorabilia gift India under 5000 INR",
+      "executive cricket desk accessory India under 5000",
+      "revenue leadership book India Amazon"
+    ],
+    "products_considered_count": 9
+  },
+  "recommended_gifts": [
+    {
+      "rank": 1,
+      "gift_name": "Signed-style cricket bat display piece",
+      "product_url": "https://www.amazon.in/example-cricket-bat-display",
+      "store": "Amazon",
+      "estimated_price": "Rs. 4,499",
+      "why_this_gift": "A premium cricket bat display doubles as office decor and reflects Aarav\u2019s clear enthusiasm for the sport.",
+      "personalisation_reasoning": [
+        "Cricket mentioned in recent posts and comments",
+        "Cricket listed in engaged_topics",
+        "VP Sales persona suggests a tasteful desk-worthy item"
+      ],
+      "personalised_message": "Hi Aarav, it was a pleasure speaking last week. I came across this and thought of our cricket conversation - looking forward to staying in touch before our next call.",
+      "confidence_score": 0.86,
+      "risk_level": "low",
+      "assumptions": [
+        "Cricket interest inferred from posts, comments, and engaged topics"
+      ]
+    },
+    {
+      "rank": 2,
+      "gift_name": "Premium business book on revenue leadership",
+      "product_url": "https://www.flipkart.com/example-revenue-book",
+      "store": "Flipkart",
+      "estimated_price": "Rs. 3,299",
+      "why_this_gift": "A high-signal business book aligns with the SaaS GTM and revenue leadership themes in his posts.",
+      "personalisation_reasoning": [
+        "Engages with revenue leadership content",
+        "VP Sales at Acme Corp"
+      ],
+      "personalised_message": "Hi Aarav, really enjoyed our chat. Sharing a book I think you\u2019d appreciate - looking forward to our follow-up.",
+      "confidence_score": 0.78,
+      "risk_level": "low",
+      "assumptions": []
+    },
+    {
+      "rank": 3,
+      "gift_name": "Premium desk accessory set",
+      "product_url": "https://www.etsy.com/example-desk-set",
+      "store": "Etsy",
+      "estimated_price": "Rs. 4,150",
+      "why_this_gift": "A tasteful desk set is appropriate for a senior executive relationship and falls squarely within the budget.",
+      "personalisation_reasoning": [
+        "Professional executive role",
+        "Complements a cricket-themed primary gift with a neutral fallback"
+      ],
+      "personalised_message": "Hi Aarav, thank you for the time last week. Hope this finds a spot on your desk - talk soon.",
+      "confidence_score": 0.71,
+      "risk_level": "low",
+      "assumptions": []
+    }
+  ],
+  "human_review": {
+    "status": "pending_review",
+    "available_actions": ["approve", "reject", "edit", "regenerate"]
+  }
+}

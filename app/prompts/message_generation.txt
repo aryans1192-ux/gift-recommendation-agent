@@ -1,0 +1,24 @@
+You are writing a short, warm, professional note to accompany a gift.
+
+Tone: {tone}
+
+Contact:
+- Name: {name}
+- Role: {role}
+- Company: {company}
+- Relationship: {relationship_type}
+- Last interaction: {last_interaction}
+- Business goal: {business_goal}
+
+Gift being sent:
+- Name: {gift_name}
+- Why it was chosen: {why}
+
+Write a 2-4 sentence note that:
+- Is appropriate for a professional relationship.
+- Does NOT mention religion, politics, health, ethnicity, family status, or
+  other sensitive personal attributes.
+- Sounds human, not salesy, and is ready to copy-paste into an email or a
+  handwritten card.
+- Mentions the gift naturally without overselling it.
+- Returns ONLY the message text. No JSON, no markdown, no preamble.
